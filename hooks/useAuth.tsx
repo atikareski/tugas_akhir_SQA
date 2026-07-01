@@ -28,12 +28,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const login = async (identifier: string, password: string) => {
-    await auth.login(identifier, password);
-    // onAuthStateChanged will handle setting the user
+    const loggedInUser = await auth.login(identifier, password);
+    setUser(loggedInUser);
   };
 
   const register = async (name: string, username: string, email: string, password: string) => {
-    await auth.register(name, username, email, password);
+    const registeredUser = await auth.register(name, username, email, password);
+    setUser(registeredUser);
   };
 
   const logout = async () => {

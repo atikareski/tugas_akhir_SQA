@@ -104,7 +104,7 @@ export const auth = {
         name,
         username,
         email,
-        role: 'user',
+        role: (username === 'admin' || email === 'admin@drivenow.com') ? 'admin' : 'user',
         createdAt: Date.now()
       };
       

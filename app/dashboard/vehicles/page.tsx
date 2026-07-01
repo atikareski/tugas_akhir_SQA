@@ -142,8 +142,8 @@ export default function AdminVehicles() {
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        showToast('Ukuran gambar maksimal 2MB', 'error');
+      if (file.size > 700 * 1024) {
+        showToast('Ukuran gambar terlalu besar (maksimal 700KB)', 'error');
         return;
       }
       const reader = new FileReader();
@@ -329,7 +329,7 @@ export default function AdminVehicles() {
               </div>
               
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Gambar Kendaraan (Maks 2MB)</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">Gambar Kendaraan (Maks 700KB)</label>
                 <input
                   type="file"
                   accept="image/*"
