@@ -3,16 +3,16 @@ import { getAuth, Auth } from "firebase/auth";
 import { getFirestore, Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  apiKey: process.env.AIzaSyC79rqHStvNmYz6AijuyW-ufdE3-x5sdVs,
+  authDomain: process.env.drivenow-17db2.firebaseapp.com,
+  projectId: process.env.drivenow-17db2,
+  storageBucket: process.env.drivenow-17db2.firebasestorage.app,
+  messagingSenderId: process.env.423683584066,
+  appId: process.env.1:423683584066:web:452ce4335278d905d83ddb,
 };
 
 // Check if config exists to determine if we should use real Firebase or local fallback
-export const hasFirebaseConfig = !!process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+export const hasFirebaseConfig = !!process.env.AIzaSyC79rqHStvNmYz6AijuyW-ufdE3-x5sdVs;
 
 let app: FirebaseApp | undefined;
 let auth: Auth | undefined;

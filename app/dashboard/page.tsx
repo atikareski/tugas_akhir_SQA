@@ -6,10 +6,10 @@ import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/useToast';
 import { db } from '@/lib/db';
-import { Order } from '@/types';
+import { Order, Vehicle } from '@/types';
 import DeleteModal from '@/components/DeleteModal';
 import { TableSkeleton } from '@/components/SkeletonLoader';
-import { Search, Plus, Edit2, Trash2, ShieldAlert, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, ShieldAlert, CheckCircle, XCircle, Clock, Car, TrendingUp } from 'lucide-react';
 
 export default function Dashboard() {
   const { user, loading: authLoading } = useAuth();
@@ -17,6 +17,7 @@ export default function Dashboard() {
   const { showToast } = useToast();
   
   const [orders, setOrders] = useState<Order[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   
@@ -29,7 +30,7 @@ export default function Dashboard() {
     }
   }, [user, authLoading, router]);
 
-  const fetchOrders = useCallback(async () => {
+  const fetchDashboardData = useCallback(async () => {
     if (!user) return;
     try {
       setLoading(true);
@@ -37,8 +38,13 @@ export default function Dashboard() {
       // Sort by newest first
       const sorted = data.sort((a, b) => Number(b.createdAt) - Number(a.createdAt));
       setOrders(sorted);
+
+      if (user.role === 'admin') {
+        const vehiclesData = await db.getVehicles();
+        setVehicles(vehiclesData);
+      }
     } catch {
-      showToast('Gagal memuat data pesanan', 'error');
+      showToast('Gagal memuat data dashboard', 'error');
     } finally {
       setLoading(false);
     }
@@ -47,9 +53,9 @@ export default function Dashboard() {
   useEffect(() => {
     if (user) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      fetchOrders();
+      fetchDashboardData();
     }
-  }, [user, fetchOrders]);
+  }, [user, fetchDashboardData]);
 
   const handleDeleteClick = (id: string) => {
     setOrderToDelete(id);
@@ -62,7 +68,7 @@ export default function Dashboard() {
     try {
       await db.deleteOrder(orderToDelete);
       showToast('Pesanan berhasil dihapus', 'success');
-      fetchOrders();
+      fetchDashboardData();
     } catch {
       showToast('Gagal menghapus pesanan', 'error');
     } finally {
@@ -81,7 +87,7 @@ export default function Dashboard() {
       }
       
       showToast(`Status pesanan diubah menjadi ${newStatus}`, 'success');
-      fetchOrders();
+      fetchDashboardData();
     } catch {
       showToast('Gagal mengubah status pesanan', 'error');
     }
@@ -134,6 +140,47 @@ export default function Dashboard() {
           </Link>
         )}
       </div>
+
+      {user.role === 'admin' && !loading && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 transition-transform hover:-translate-y-1 hover:shadow-md">
+            <div className="p-4 bg-orange-50 text-orange-500 rounded-xl">
+              <Car className="w-8 h-8" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Total Kendaraan</p>
+              <h3 className="text-2xl font-bold text-gray-900">{vehicles.length}</h3>
+            </div>
+          </div>
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 transition-transform hover:-translate-y-1 hover:shadow-md">
+            <div className="p-4 bg-green-50 text-green-500 rounded-xl">
+              <CheckCircle className="w-8 h-8" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Kendaraan Tersedia</p>
+              <h3 className="text-2xl font-bold text-gray-900">{vehicles.filter(v => v.available).length}</h3>
+            </div>
+          </div>
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 transition-transform hover:-translate-y-1 hover:shadow-md">
+            <div className="p-4 bg-blue-50 text-blue-500 rounded-xl">
+              <Clock className="w-8 h-8" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Pesanan Diproses</p>
+              <h3 className="text-2xl font-bold text-gray-900">{orders.filter(o => o.status === 'In Progress').length}</h3>
+            </div>
+          </div>
+          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center gap-4 transition-transform hover:-translate-y-1 hover:shadow-md">
+            <div className="p-4 bg-indigo-50 text-indigo-500 rounded-xl">
+              <TrendingUp className="w-8 h-8" />
+            </div>
+            <div>
+              <p className="text-sm font-medium text-gray-500">Pesanan Selesai</p>
+              <h3 className="text-2xl font-bold text-gray-900">{orders.filter(o => o.status === 'Done').length}</h3>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="p-6 border-b border-gray-100 bg-gray-50/50">
