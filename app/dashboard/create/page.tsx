@@ -202,6 +202,17 @@ function CreateOrderForm() {
             </div>
           </div>
 
+          <div className="bg-orange-50 border border-orange-200 rounded-xl p-5 text-sm text-orange-900 mt-6 mb-2">
+            <p className="font-semibold mb-2 text-orange-800">⚠️ Penting: Harap lakukan pembayaran sebelum pesanan diterima oleh admin.</p>
+            <p className="font-medium mt-2">Available payments:</p>
+            <ul className="list-disc list-inside mb-3 pl-1 space-y-1">
+              <li>BRI : 1234567890</li>
+              <li>Dana : 1234567890</li>
+            </ul>
+            <p className="mt-2">Dan kirimkan bukti pembayaran ke nomor ini:</p>
+            <p className="font-bold text-base text-orange-700 mt-1">0987654321 (Whatsapp)</p>
+          </div>
+
           <div className="pt-6 border-t border-gray-100 flex justify-end gap-4">
             <Link
               href="/dashboard"

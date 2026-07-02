@@ -80,9 +80,9 @@ export default function Dashboard() {
     try {
       await db.updateOrder(order.id, { status: newStatus });
       
-      if (newStatus === 'Accepted') {
+      if (newStatus === 'In Progress') {
         await db.updateVehicle(order.vehicleId, { available: false });
-      } else if (newStatus === 'Done') {
+      } else if (newStatus === 'Done' || newStatus === 'Accepted') {
         await db.updateVehicle(order.vehicleId, { available: true });
       }
       
