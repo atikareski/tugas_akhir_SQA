@@ -163,21 +163,37 @@ function CreateOrderForm() {
             </div>
           </div>
           
-          <div>
-            <label htmlFor="vehicle" className="block text-sm font-semibold text-gray-700 mb-2">Pilih Kendaraan <span className="text-red-500">*</span></label>
-            <select
-              id="vehicle"
-              required
-              value={vehicleId}
-              onChange={e => setVehicleId(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all bg-gray-50 focus:bg-white appearance-none"
-            >
-              <option value="" disabled>-- Pilih Kendaraan --</option>
-              {vehicles.map(v => (
-                <option key={v.id} value={v.id}>{v.name} - Rp {v.pricePerDay.toLocaleString('id-ID')} / hari</option>
-              ))}
-            </select>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="mobil" className="block text-sm font-semibold text-gray-700 mb-2">Pilih Mobil</label>
+              <select
+                id="mobil"
+                value={selectedVehicle?.category === 'Mobil' ? vehicleId : ''}
+                onChange={e => setVehicleId(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all bg-gray-50 focus:bg-white appearance-none"
+              >
+                <option value="">-- Pilih Mobil --</option>
+                {vehicles.filter(v => v.category === 'Mobil').map(v => (
+                  <option key={v.id} value={v.id}>{v.name} - Rp {v.pricePerDay.toLocaleString('id-ID')} / hari</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="motor" className="block text-sm font-semibold text-gray-700 mb-2">Pilih Motor</label>
+              <select
+                id="motor"
+                value={selectedVehicle?.category === 'Motor' ? vehicleId : ''}
+                onChange={e => setVehicleId(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all bg-gray-50 focus:bg-white appearance-none"
+              >
+                <option value="">-- Pilih Motor --</option>
+                {vehicles.filter(v => v.category === 'Motor').map(v => (
+                  <option key={v.id} value={v.id}>{v.name} - Rp {v.pricePerDay.toLocaleString('id-ID')} / hari</option>
+                ))}
+              </select>
+            </div>
           </div>
+          <p className="text-xs text-gray-500 -mt-2">* Silakan pilih salah satu kendaraan (Mobil atau Motor)</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="md:col-span-1">
